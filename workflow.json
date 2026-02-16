@@ -1,0 +1,55 @@
+{
+  "workflow": {
+    "name": "Microsoft Stock Analysis Alert Agent",
+    "description": "Real-time MSFT stock monitoring agent with scheduled execution every 10 minutes using Perplexity sonar-pro for built-in web search",
+    "pattern": "single_agent_with_scheduler",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Query / Scheduled Trigger",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "msft_stock_agent",
+        "type": "Agent",
+        "label": "MSFT Stock Alert Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699317013f10687c1b733672",
+        "provider": "perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "top_p": 1
+      },
+      {
+        "id": "scheduler_node",
+        "type": "Conditional",
+        "label": "Scheduled: Every 10 Minutes",
+        "nodeCategory": "conditional",
+        "schedule_id": "69931709399dfadeac3775ab",
+        "cron_expression": "*/10 * * * *",
+        "timezone": "America/New_York"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Stock Alert Response",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "msft_stock_agent"
+      },
+      {
+        "source": "scheduler_node",
+        "target": "msft_stock_agent"
+      },
+      {
+        "source": "msft_stock_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

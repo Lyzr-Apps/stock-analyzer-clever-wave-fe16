@@ -1,0 +1,26 @@
+{
+  "agent_name": "MSFT Stock Alert Agent",
+  "agent_id": "699317013f10687c1b733672",
+  "description": "Fetches real-time Microsoft stock data (price, volume), analyzes movements and changes, and generates a concise 2-3 sentence alert summarizing key activity. Uses Perplexity sonar-pro for built-in web search capabilities.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "price": "number",
+    "change": "number",
+    "changePercent": "number",
+    "volume": "string",
+    "analysis": "string",
+    "direction": "string",
+    "timestamp": "string"
+  },
+  "example_response": {
+    "price": 0,
+    "change": 0,
+    "changePercent": 0,
+    "volume": "Current trading volume formatted (e.g. 18.2M)",
+    "analysis": "2-3 sentence analysis alert",
+    "direction": "Price direction: up, down, or flat",
+    "timestamp": "ISO timestamp of the analysis"
+  }
+}

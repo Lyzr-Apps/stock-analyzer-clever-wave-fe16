@@ -1,0 +1,20 @@
+{
+  "agent_name": "MSFT Stock Alert Agent",
+  "agent_id": "699317013f10687c1b733672",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "has_schedule": true,
+  "schedule_id": "69931709399dfadeac3775ab",
+  "schedule_cron": "*/10 * * * *",
+  "schedule_timezone": "America/New_York",
+  "response_schema": {
+    "price": "number",
+    "change": "number",
+    "changePercent": "number",
+    "volume": "string",
+    "analysis": "string",
+    "direction": "string",
+    "timestamp": "string"
+  }
+}

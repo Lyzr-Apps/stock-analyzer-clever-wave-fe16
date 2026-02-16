@@ -1,0 +1,40 @@
+{
+  "app_name": "Microsoft Stock Analysis Alert Agent",
+  "pattern": "single_agent_with_scheduler",
+  "agents": [
+    {
+      "agent_id": "699317013f10687c1b733672",
+      "name": "MSFT Stock Alert Agent",
+      "description": "Fetches real-time Microsoft stock data (price, volume), analyzes movements and changes, and generates a concise 2-3 sentence alert summarizing key activity.",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "agent_type": "json",
+      "has_tools": false,
+      "has_knowledge_base": false,
+      "has_schedule": true,
+      "image_output": false,
+      "voice_output": false,
+      "file_output": false
+    }
+  ],
+  "agent_ids": ["699317013f10687c1b733672"],
+  "schedules": [
+    {
+      "schedule_id": "69931709399dfadeac3775ab",
+      "agent_id": "699317013f10687c1b733672",
+      "agent_name": "MSFT Stock Alert Agent",
+      "cron_expression": "*/10 * * * *",
+      "timezone": "America/New_York",
+      "message": "Analyze the current Microsoft (MSFT) stock price, volume, and recent movements. Provide a concise 2-3 sentence alert with current price, change percentage, volume assessment, and any notable catalysts.",
+      "is_active": true,
+      "max_retries": 2,
+      "retry_delay": 30,
+      "next_run_time": "2026-02-16T08:10:00-05:00"
+    }
+  ],
+  "schedule_ids": ["69931709399dfadeac3775ab"],
+  "rag_ids": [],
+  "created_at": "2026-02-16T13:09:29Z"
+}
